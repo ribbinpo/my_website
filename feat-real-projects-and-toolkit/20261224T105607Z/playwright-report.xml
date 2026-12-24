@@ -1,0 +1,510 @@
+<testsuites id="" name="" tests="158" failures="0" skipped="30" errors="0" time="37.696332999999996">
+<testsuite name="home-interactions.spec.ts" timestamp="2026-12-24T10:52:01.974Z" hostname="desktop" tests="40" failures="0" skipped="9" time="24.479" errors="0">
+<testcase name="hero mascot is preloaded with the same hashed asset the image uses" classname="home-interactions.spec.ts" time="0.537">
+</testcase>
+<testcase name="hero motion › mascot and ticker animate, pause and resume from one bilingual control" classname="home-interactions.spec.ts" time="0.783">
+</testcase>
+<testcase name="hero motion › reduced motion stops all continuous motion and hides the pause control" classname="home-interactions.spec.ts" time="0.537">
+</testcase>
+<testcase name="ticker pause control › lives in the ticker, not the hero, with a clear target and focus ring in both themes" classname="home-interactions.spec.ts" time="0.566">
+</testcase>
+<testcase name="01 expertise cards › each card lists exactly its toolkit in both languages" classname="home-interactions.spec.ts" time="0.694">
+</testcase>
+<testcase name="01 expertise cards › selecting a card updates the detail panel, with mouse and keyboard" classname="home-interactions.spec.ts" time="0.532">
+</testcase>
+<testcase name="01 expertise cards › with motion › the selection indicator moves to the new card and the panel fades in" classname="home-interactions.spec.ts" time="0.771">
+</testcase>
+<testcase name="01 expertise cards › reduced motion swaps the panel instantly" classname="home-interactions.spec.ts" time="0.436">
+</testcase>
+<testcase name="03 selected projects › carousel arrows step one card at a time and wrap at both ends" classname="home-interactions.spec.ts" time="0.639">
+</testcase>
+<testcase name="03 selected projects › mobile shows one card per view and swipes between cards" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Checks the one-card-per-view phone layout; desktop shows several cards.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="03 selected projects › no autoplay and no slide pause control under reduced motion" classname="home-interactions.spec.ts" time="0.298">
+</testcase>
+<testcase name="03 carousel dots › one dot per stop; clicking moves the carousel and marks the active dot" classname="home-interactions.spec.ts" time="0.503">
+</testcase>
+<testcase name="03 carousel dots › the first dot lines up with the cards&apos; left edge" classname="home-interactions.spec.ts" time="0.303">
+</testcase>
+<testcase name="03 carousel dots › controls sit below the cards, are easy to hit and stand out in both themes" classname="home-interactions.spec.ts" time="0.457">
+</testcase>
+<testcase name="03 carousel dots › dots are hidden when every card already fits" classname="home-interactions.spec.ts" time="0.313">
+</testcase>
+<testcase name="03 carousel dots › with motion › keyboard focus on a dot holds autoplay" classname="home-interactions.spec.ts" time="0.603">
+</testcase>
+<testcase name="mobile hero › stacks title, mascot, text, CTAs and badge in the first view in en" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Sets phone viewports; the mobile project covers the layout below lg.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="mobile hero › nothing overflows a 320px phone in en" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Sets phone viewports; the mobile project covers the layout below lg.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="mobile hero › dots, pause and arrows share one row at 320px in en" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Sets phone viewports; the mobile project covers the layout below lg.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="mobile hero › stacks title, mascot, text, CTAs and badge in the first view in th" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Sets phone viewports; the mobile project covers the layout below lg.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="mobile hero › nothing overflows a 320px phone in th" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Sets phone viewports; the mobile project covers the layout below lg.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="mobile hero › dots, pause and arrows share one row at 320px in th" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Sets phone viewports; the mobile project covers the layout below lg.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="06 contact › shows a large email link and a decorative, lazy mascot on desktop only" classname="home-interactions.spec.ts" time="0.313">
+</testcase>
+<testcase name="03 carousel autoplay › advances every 4 seconds, wraps, and stops with the pause control" classname="home-interactions.spec.ts" time="4.675">
+</testcase>
+<testcase name="03 carousel autoplay › waits while hovered, while focus is inside, and when page motion is paused" classname="home-interactions.spec.ts" time="0.931">
+</testcase>
+<testcase name="03 carousel autoplay after manual moves › a mouse click on an arrow steps once and autoplay carries on" classname="home-interactions.spec.ts" time="1.908">
+</testcase>
+<testcase name="full-page sections and navigation › sections fill the view, Education stays compact, Contact shares it with the footer, and none clips" classname="home-interactions.spec.ts" time="0.274">
+</testcase>
+<testcase name="full-page sections and navigation › Contact and the footer fit one 1440x900 view; Education is about 300px" classname="home-interactions.spec.ts" time="0.507">
+</testcase>
+<testcase name="full-page sections and navigation › Contact and the footer fit one 768x1024 tablet view" classname="home-interactions.spec.ts" time="0.412">
+</testcase>
+<testcase name="full-page sections and navigation › section labels count up without gaps in both languages" classname="home-interactions.spec.ts" time="0.378">
+</testcase>
+<testcase name="full-page sections and navigation › reduced motion keeps in-page navigation instant" classname="home-interactions.spec.ts" time="0.257">
+</testcase>
+<testcase name="smooth navigation › desktop nav links scroll smoothly and land under the header" classname="home-interactions.spec.ts" time="2.168">
+</testcase>
+<testcase name="smooth navigation › mobile menu closes, then scrolls smoothly to the section and focuses it" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="The sheet menu only renders below lg; the desktop project covers inline links.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="scroll reveals › reduced motion renders every section without reveal styles" classname="home-interactions.spec.ts" time="0.295">
+</testcase>
+<testcase name="scroll reveals › with motion › content fades in when reached, including after a direct anchor jump" classname="home-interactions.spec.ts" time="1.992">
+</testcase>
+<testcase name="scroll reveals › with motion › print shows content that was never scrolled into view" classname="home-interactions.spec.ts" time="0.317">
+</testcase>
+<testcase name="03 project dialog › project dialog opens from a card and closes with both close buttons" classname="home-interactions.spec.ts" time="0.595">
+</testcase>
+<testcase name="03 project dialog › only the public project links to GitHub in en" classname="home-interactions.spec.ts" time="0.53">
+</testcase>
+<testcase name="03 project dialog › only the public project links to GitHub in th" classname="home-interactions.spec.ts" time="0.564">
+</testcase>
+<testcase name="03 project dialog › the longest dialog fits a short phone and scrolls to its Close button" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Sets phone viewports; the mobile project covers it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="home-regressions.spec.ts" timestamp="2026-12-24T10:52:01.974Z" hostname="desktop" tests="16" failures="0" skipped="5" time="8.579" errors="0">
+<testcase name="ticker under reduced motion › every focus area stays readable when the ticker stops" classname="home-regressions.spec.ts" time="0.309">
+</testcase>
+<testcase name="project carousel focus › keyboard focus stays on the arrow while the carousel wraps past either end" classname="home-regressions.spec.ts" time="0.322">
+</testcase>
+<testcase name="header fits a 320px phone in en" classname="home-regressions.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 320px phone viewport; the mobile project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="header fits a 320px phone in th" classname="home-regressions.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 320px phone viewport; the mobile project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="header fits a 375px phone in en" classname="home-regressions.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 375px phone viewport; the mobile project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="header fits a 375px phone in th" classname="home-regressions.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 375px phone viewport; the mobile project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="axe passes on the real page with motion enabled in light theme" classname="home-regressions.spec.ts" time="2.066">
+</testcase>
+<testcase name="axe passes on the real page with motion enabled in dark theme" classname="home-regressions.spec.ts" time="2.104">
+</testcase>
+<testcase name="full-page sections QA regressions › a malformed URL fragment does not blank the page" classname="home-regressions.spec.ts" time="0.347">
+</testcase>
+<testcase name="full-page sections QA regressions › the carousel and its cards are hidden from assistive tech while a dialog is open" classname="home-regressions.spec.ts" time="0.321">
+</testcase>
+<testcase name="full-page sections QA regressions › with motion › autoplay still runs after arriving at Projects from the mobile menu" classname="home-regressions.spec.ts">
+<properties>
+<property name="skip" value="The sheet menu only renders below lg; desktop links do not move focus to the section.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="section density QA regressions › the copy confirmation has an opaque background over the footer in light theme" classname="home-regressions.spec.ts" time="0.321">
+</testcase>
+<testcase name="section density QA regressions › the copy confirmation has an opaque background over the footer in dark theme" classname="home-regressions.spec.ts" time="0.32">
+</testcase>
+<testcase name="section density QA regressions › the copy failure toast is readable in light theme" classname="home-regressions.spec.ts" time="0.362">
+</testcase>
+<testcase name="section density QA regressions › the copy failure toast is readable in dark theme" classname="home-regressions.spec.ts" time="0.359">
+</testcase>
+<testcase name="section density QA regressions › with motion › quick dot and arrow presses settle on the last one asked for" classname="home-regressions.spec.ts" time="1.211">
+</testcase>
+</testsuite>
+<testsuite name="profile.spec.ts" timestamp="2026-12-24T10:52:01.974Z" hostname="desktop" tests="23" failures="0" skipped="5" time="14.039" errors="0">
+<testcase name="English profile, complete content, links, and original CV download" classname="profile.spec.ts" time="0.371">
+</testcase>
+<testcase name="Thai switching translates sections, dialogs, accessibility labels and persists" classname="profile.spec.ts" time="1.319">
+</testcase>
+<testcase name="theme follows system, reacts to changes, and remembers manual choice" classname="profile.spec.ts" time="0.692">
+</testcase>
+<testcase name="project dialog keyboard focus management" classname="profile.spec.ts" time="0.674">
+</testcase>
+<testcase name="mobile navigation, active links, and skip link" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets a 390px phone viewport; the mobile project covers it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="clipboard success and denied clipboard fallback" classname="profile.spec.ts" time="0.394">
+</testcase>
+<testcase name="preferences continue working when storage is unavailable" classname="profile.spec.ts" time="0.519">
+</testcase>
+<testcase name="layout 390px / en / light" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 390px viewport; only the mobile project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 390px / en / dark" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 390px viewport; only the mobile project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 390px / th / light" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 390px viewport; only the mobile project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 390px / th / dark" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 390px viewport; only the mobile project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 768px / en / light" classname="profile.spec.ts" time="0.434">
+</testcase>
+<testcase name="layout 768px / en / dark" classname="profile.spec.ts" time="0.403">
+</testcase>
+<testcase name="layout 768px / th / light" classname="profile.spec.ts" time="0.457">
+</testcase>
+<testcase name="layout 768px / th / dark" classname="profile.spec.ts" time="0.455">
+</testcase>
+<testcase name="layout 1440px / en / light" classname="profile.spec.ts" time="0.515">
+</testcase>
+<testcase name="layout 1440px / en / dark" classname="profile.spec.ts" time="0.52">
+</testcase>
+<testcase name="layout 1440px / th / light" classname="profile.spec.ts" time="0.537">
+</testcase>
+<testcase name="layout 1440px / th / dark" classname="profile.spec.ts" time="0.551">
+</testcase>
+<testcase name="accessible content and controls in light theme" classname="profile.spec.ts" time="2.383">
+</testcase>
+<testcase name="accessible content and controls in dark theme" classname="profile.spec.ts" time="2.339">
+</testcase>
+<testcase name="side projects label is localized and restored" classname="profile.spec.ts" time="0.378">
+</testcase>
+<testcase name="theme button cycles all modes with the keyboard" classname="profile.spec.ts" time="0.544">
+</testcase>
+</testsuite>
+<testsuite name="home-interactions.spec.ts" timestamp="2026-12-24T10:52:01.974Z" hostname="mobile" tests="40" failures="0" skipped="3" time="27.777" errors="0">
+<testcase name="hero mascot is preloaded with the same hashed asset the image uses" classname="home-interactions.spec.ts" time="0.347">
+</testcase>
+<testcase name="hero motion › mascot and ticker animate, pause and resume from one bilingual control" classname="home-interactions.spec.ts" time="0.483">
+</testcase>
+<testcase name="hero motion › reduced motion stops all continuous motion and hides the pause control" classname="home-interactions.spec.ts" time="0.353">
+</testcase>
+<testcase name="ticker pause control › lives in the ticker, not the hero, with a clear target and focus ring in both themes" classname="home-interactions.spec.ts" time="0.517">
+</testcase>
+<testcase name="01 expertise cards › each card lists exactly its toolkit in both languages" classname="home-interactions.spec.ts" time="0.622">
+</testcase>
+<testcase name="01 expertise cards › selecting a card updates the detail panel, with mouse and keyboard" classname="home-interactions.spec.ts" time="0.454">
+</testcase>
+<testcase name="01 expertise cards › with motion › the selection indicator moves to the new card and the panel fades in" classname="home-interactions.spec.ts" time="1.203">
+</testcase>
+<testcase name="01 expertise cards › reduced motion swaps the panel instantly" classname="home-interactions.spec.ts" time="0.435">
+</testcase>
+<testcase name="03 selected projects › carousel arrows step one card at a time and wrap at both ends" classname="home-interactions.spec.ts" time="0.658">
+</testcase>
+<testcase name="03 selected projects › mobile shows one card per view and swipes between cards" classname="home-interactions.spec.ts" time="0.293">
+</testcase>
+<testcase name="03 selected projects › no autoplay and no slide pause control under reduced motion" classname="home-interactions.spec.ts" time="0.301">
+</testcase>
+<testcase name="03 carousel dots › one dot per stop; clicking moves the carousel and marks the active dot" classname="home-interactions.spec.ts" time="0.483">
+</testcase>
+<testcase name="03 carousel dots › the first dot lines up with the cards&apos; left edge" classname="home-interactions.spec.ts" time="0.282">
+</testcase>
+<testcase name="03 carousel dots › controls sit below the cards, are easy to hit and stand out in both themes" classname="home-interactions.spec.ts" time="0.576">
+</testcase>
+<testcase name="03 carousel dots › dots are hidden when every card already fits" classname="home-interactions.spec.ts" time="0.37">
+</testcase>
+<testcase name="03 carousel dots › with motion › keyboard focus on a dot holds autoplay" classname="home-interactions.spec.ts" time="0.623">
+</testcase>
+<testcase name="mobile hero › stacks title, mascot, text, CTAs and badge in the first view in en" classname="home-interactions.spec.ts" time="0.44">
+</testcase>
+<testcase name="mobile hero › nothing overflows a 320px phone in en" classname="home-interactions.spec.ts" time="1.117">
+</testcase>
+<testcase name="mobile hero › dots, pause and arrows share one row at 320px in en" classname="home-interactions.spec.ts" time="0.275">
+</testcase>
+<testcase name="mobile hero › stacks title, mascot, text, CTAs and badge in the first view in th" classname="home-interactions.spec.ts" time="0.37">
+</testcase>
+<testcase name="mobile hero › nothing overflows a 320px phone in th" classname="home-interactions.spec.ts" time="1.126">
+</testcase>
+<testcase name="mobile hero › dots, pause and arrows share one row at 320px in th" classname="home-interactions.spec.ts" time="0.355">
+</testcase>
+<testcase name="06 contact › shows a large email link and a decorative, lazy mascot on desktop only" classname="home-interactions.spec.ts" time="0.295">
+</testcase>
+<testcase name="03 carousel autoplay › advances every 4 seconds, wraps, and stops with the pause control" classname="home-interactions.spec.ts" time="4.008">
+</testcase>
+<testcase name="03 carousel autoplay › waits while hovered, while focus is inside, and when page motion is paused" classname="home-interactions.spec.ts" time="0.866">
+</testcase>
+<testcase name="03 carousel autoplay after manual moves › a mouse click on an arrow steps once and autoplay carries on" classname="home-interactions.spec.ts" time="1.932">
+</testcase>
+<testcase name="full-page sections and navigation › sections fill the view, Education stays compact, Contact shares it with the footer, and none clips" classname="home-interactions.spec.ts" time="0.291">
+</testcase>
+<testcase name="full-page sections and navigation › Contact and the footer fit one 1440x900 view; Education is about 300px" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Sets a 1440x900 desktop viewport; the desktop project covers it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="full-page sections and navigation › Contact and the footer fit one 768x1024 tablet view" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="Sets a 768px tablet viewport; the desktop project covers it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="full-page sections and navigation › section labels count up without gaps in both languages" classname="home-interactions.spec.ts" time="0.376">
+</testcase>
+<testcase name="full-page sections and navigation › reduced motion keeps in-page navigation instant" classname="home-interactions.spec.ts" time="0.274">
+</testcase>
+<testcase name="smooth navigation › desktop nav links scroll smoothly and land under the header" classname="home-interactions.spec.ts">
+<properties>
+<property name="skip" value="The inline nav only renders at lg; the mobile project covers the sheet menu.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="smooth navigation › mobile menu closes, then scrolls smoothly to the section and focuses it" classname="home-interactions.spec.ts" time="2.888">
+</testcase>
+<testcase name="scroll reveals › reduced motion renders every section without reveal styles" classname="home-interactions.spec.ts" time="0.281">
+</testcase>
+<testcase name="scroll reveals › with motion › content fades in when reached, including after a direct anchor jump" classname="home-interactions.spec.ts" time="2.034">
+</testcase>
+<testcase name="scroll reveals › with motion › print shows content that was never scrolled into view" classname="home-interactions.spec.ts" time="0.299">
+</testcase>
+<testcase name="03 project dialog › project dialog opens from a card and closes with both close buttons" classname="home-interactions.spec.ts" time="0.603">
+</testcase>
+<testcase name="03 project dialog › only the public project links to GitHub in en" classname="home-interactions.spec.ts" time="0.494">
+</testcase>
+<testcase name="03 project dialog › only the public project links to GitHub in th" classname="home-interactions.spec.ts" time="0.525">
+</testcase>
+<testcase name="03 project dialog › the longest dialog fits a short phone and scrolls to its Close button" classname="home-interactions.spec.ts" time="0.61">
+</testcase>
+</testsuite>
+<testsuite name="home-regressions.spec.ts" timestamp="2026-12-24T10:52:01.974Z" hostname="mobile" tests="16" failures="0" skipped="0" time="12.745" errors="0">
+<testcase name="ticker under reduced motion › every focus area stays readable when the ticker stops" classname="home-regressions.spec.ts" time="0.321">
+</testcase>
+<testcase name="project carousel focus › keyboard focus stays on the arrow while the carousel wraps past either end" classname="home-regressions.spec.ts" time="0.311">
+</testcase>
+<testcase name="header fits a 320px phone in en" classname="home-regressions.spec.ts" time="0.291">
+</testcase>
+<testcase name="header fits a 320px phone in th" classname="home-regressions.spec.ts" time="0.327">
+</testcase>
+<testcase name="header fits a 375px phone in en" classname="home-regressions.spec.ts" time="0.288">
+</testcase>
+<testcase name="header fits a 375px phone in th" classname="home-regressions.spec.ts" time="0.336">
+</testcase>
+<testcase name="axe passes on the real page with motion enabled in light theme" classname="home-regressions.spec.ts" time="2.035">
+</testcase>
+<testcase name="axe passes on the real page with motion enabled in dark theme" classname="home-regressions.spec.ts" time="2.037">
+</testcase>
+<testcase name="full-page sections QA regressions › a malformed URL fragment does not blank the page" classname="home-regressions.spec.ts" time="0.3">
+</testcase>
+<testcase name="full-page sections QA regressions › the carousel and its cards are hidden from assistive tech while a dialog is open" classname="home-regressions.spec.ts" time="0.329">
+</testcase>
+<testcase name="full-page sections QA regressions › with motion › autoplay still runs after arriving at Projects from the mobile menu" classname="home-regressions.spec.ts" time="2.873">
+</testcase>
+<testcase name="section density QA regressions › the copy confirmation has an opaque background over the footer in light theme" classname="home-regressions.spec.ts" time="0.321">
+</testcase>
+<testcase name="section density QA regressions › the copy confirmation has an opaque background over the footer in dark theme" classname="home-regressions.spec.ts" time="0.329">
+</testcase>
+<testcase name="section density QA regressions › the copy failure toast is readable in light theme" classname="home-regressions.spec.ts" time="0.819">
+</testcase>
+<testcase name="section density QA regressions › the copy failure toast is readable in dark theme" classname="home-regressions.spec.ts" time="0.963">
+</testcase>
+<testcase name="section density QA regressions › with motion › quick dot and arrow presses settle on the last one asked for" classname="home-regressions.spec.ts" time="0.865">
+</testcase>
+</testsuite>
+<testsuite name="profile.spec.ts" timestamp="2026-12-24T10:52:01.974Z" hostname="mobile" tests="23" failures="0" skipped="8" time="13.751" errors="0">
+<testcase name="English profile, complete content, links, and original CV download" classname="profile.spec.ts" time="0.52">
+</testcase>
+<testcase name="Thai switching translates sections, dialogs, accessibility labels and persists" classname="profile.spec.ts" time="1.465">
+</testcase>
+<testcase name="theme follows system, reacts to changes, and remembers manual choice" classname="profile.spec.ts" time="0.831">
+</testcase>
+<testcase name="project dialog keyboard focus management" classname="profile.spec.ts" time="0.796">
+</testcase>
+<testcase name="mobile navigation, active links, and skip link" classname="profile.spec.ts" time="0.448">
+</testcase>
+<testcase name="clipboard success and denied clipboard fallback" classname="profile.spec.ts" time="0.356">
+</testcase>
+<testcase name="preferences continue working when storage is unavailable" classname="profile.spec.ts" time="0.546">
+</testcase>
+<testcase name="layout 390px / en / light" classname="profile.spec.ts" time="0.651">
+</testcase>
+<testcase name="layout 390px / en / dark" classname="profile.spec.ts" time="0.669">
+</testcase>
+<testcase name="layout 390px / th / light" classname="profile.spec.ts" time="0.661">
+</testcase>
+<testcase name="layout 390px / th / dark" classname="profile.spec.ts" time="0.658">
+</testcase>
+<testcase name="layout 768px / en / light" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 768px viewport; only the desktop project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 768px / en / dark" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 768px viewport; only the desktop project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 768px / th / light" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 768px viewport; only the desktop project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 768px / th / dark" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 768px viewport; only the desktop project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 1440px / en / light" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 1440px viewport; only the desktop project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 1440px / en / dark" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 1440px viewport; only the desktop project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 1440px / th / light" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 1440px viewport; only the desktop project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="layout 1440px / th / dark" classname="profile.spec.ts">
+<properties>
+<property name="skip" value="Sets its own 1440px viewport; only the desktop project runs it.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="accessible content and controls in light theme" classname="profile.spec.ts" time="2.158">
+</testcase>
+<testcase name="accessible content and controls in dark theme" classname="profile.spec.ts" time="2.147">
+</testcase>
+<testcase name="side projects label is localized and restored" classname="profile.spec.ts" time="0.372">
+</testcase>
+<testcase name="theme button cycles all modes with the keyboard" classname="profile.spec.ts" time="0.486">
+</testcase>
+</testsuite>
+</testsuites>
