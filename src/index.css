@@ -40,6 +40,19 @@
   --on-band-warm: #020610;
 
   --focus: #020610;
+
+  /* Fluid display sizes: scale down on narrow phones so the longest word still fits. */
+  --display-hero-mobile: min(44px, 11.25vw);
+
+  /* Plain shadcn/ui role names. Sonner reads these at runtime instead of the --color-*
+     utilities below. They follow the theme because the tokens they point to do. */
+  --popover: var(--surface);
+  --popover-foreground: var(--on-surface);
+  --border: var(--outline-variant);
+}
+html[lang="th"] {
+  /* Thai headlines are longer and need taller lines. */
+  --display-hero-mobile: min(34px, 8.7vw);
 }
 .dark {
   --primary: #c1c6d5;
@@ -96,14 +109,22 @@
   --font-sans: var(--font-body);
 
   /* Type scale */
+  --text-display-xl: min(80px, 5.6vw);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -2.5px;
+  --text-display-xl--font-weight: 900;
   --text-display-lg: 64px;
   --text-display-lg--line-height: 64px;
   --text-display-lg--letter-spacing: -2px;
   --text-display-lg--font-weight: 900;
-  --text-display-lg-mobile: 32px;
-  --text-display-lg-mobile--line-height: 34px;
-  --text-display-lg-mobile--letter-spacing: -1px;
-  --text-display-lg-mobile--font-weight: 900;
+  --text-display-hero-mobile: var(--display-hero-mobile);
+  --text-display-hero-mobile--line-height: 1;
+  --text-display-hero-mobile--letter-spacing: -1.5px;
+  --text-display-hero-mobile--font-weight: 900;
+  --text-display-contact-mobile: min(var(--display-hero-mobile), 10.25vw);
+  --text-display-contact-mobile--line-height: 1;
+  --text-display-contact-mobile--letter-spacing: -1.5px;
+  --text-display-contact-mobile--font-weight: 900;
   --text-display-md: 48px;
   --text-display-md--line-height: 50px;
   --text-display-md--letter-spacing: -1.5px;
@@ -116,6 +137,10 @@
   --text-headline-md--line-height: 28px;
   --text-headline-md--letter-spacing: -0.5px;
   --text-headline-md--font-weight: 800;
+  --text-contact-link: min(36px, 8vw);
+  --text-contact-link--line-height: 1.25;
+  --text-contact-link--letter-spacing: -0.5px;
+  --text-contact-link--font-weight: 800;
   --text-title-lg: 18px;
   --text-title-lg--line-height: 24px;
   --text-title-lg--letter-spacing: -0.25px;
@@ -152,9 +177,19 @@
   --spacing-section: 48px;
   --spacing-page-margin: 32px;
   --spacing-header: 64px;
+  /* Footer height, subtracted from the closing section. Keep in step with footer.component.tsx. */
+  --spacing-footer: 80px;
+  --spacing-footer-tablet: 92px;
+  --spacing-footer-mobile: 136px;
+  /* Project artwork limits, and the height of everything else in the Projects section. */
+  --spacing-project-art-min: 224px;
+  --spacing-project-art-max: 480px;
+  --spacing-project-chrome: 456px;
   --spacing-halo: 440px;
-  --spacing-halo-mobile: 128px;
-  --spacing-mascot-mobile: 144px;
+  --spacing-halo-tablet: 240px;
+  --spacing-halo-mobile: 184px;
+  --spacing-mascot-tablet: 288px;
+  --spacing-mascot-mobile: 200px;
 
   /* Narrow phones: below this the header shows only the "t" mark. */
   --breakpoint-xs: 24rem;
@@ -275,8 +310,29 @@
   min-height: calc(100svh - var(--spacing-header));
 }
 
+/* Closing section: fills the view together with the footer that follows it. */
+@utility min-h-closing-section {
+  min-height: calc(100svh - var(--spacing-header) - var(--spacing-footer-mobile));
+  @media (width >= 48rem) {
+    min-height: calc(100svh - var(--spacing-header) - var(--spacing-footer-tablet));
+  }
+  @media (width >= 64rem) {
+    min-height: calc(100svh - var(--spacing-header) - var(--spacing-footer));
+  }
+}
+
+/* Project artwork on desktop: takes the height the rest of the section leaves free, so the
+   cards fill tall screens and the carousel controls stay in view on short ones. */
+@utility h-project-art {
+  height: clamp(
+    var(--spacing-project-art-min),
+    100svh - var(--spacing-header) - var(--spacing-project-chrome),
+    var(--spacing-project-art-max)
+  );
+}
+
 /* Thai has taller glyphs and no case: open up the tight display settings. */
-html[lang="th"] :is(.text-display-lg, .text-display-lg-mobile, .text-display-md, .text-display-md-mobile) {
+html[lang="th"] :is(.text-display-lg, .text-display-hero-mobile, .text-display-contact-mobile, .text-display-md, .text-display-md-mobile) {
   line-height: 1.3;
   letter-spacing: 0;
 }
@@ -294,15 +350,16 @@ html[lang="th"] :is(.text-headline-md, .text-title-lg, .text-title-md) {
   background: var(--color-accent-magenta);
 }
 
-/* Hero layout: one mascot image placed beside the copy on mobile, in its own column on desktop. */
+/* Hero layout: one mascot image centred under the title below lg, in its own column on desktop. */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--spacing-mascot-mobile);
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     "kicker kicker"
     "title title"
-    "copy mascot"
-    "status status";
+    "mascot mascot"
+    "copy copy"
+    "status pause";
   column-gap: var(--spacing-gutter-sm);
   row-gap: var(--spacing-gutter-md);
   align-items: center;

@@ -17,7 +17,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
         <nav
           aria-label={t.footerNav}
-          className="flex flex-wrap items-center gap-gutter-lg font-label text-label-sm text-primary uppercase"
+          className="flex flex-wrap items-center gap-x-gutter-md font-label lg:gap-x-gutter-lg text-label-sm text-primary uppercase"
         >
           {sections.slice(0, 3).map((id, i) => (
             <a key={id} href={`#${id}`} className="py-gutter-sm hover:text-emphasis">

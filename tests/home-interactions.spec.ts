@@ -251,6 +251,184 @@ test.describe("03 selected projects", () => {
   });
 });
 
+test.describe("03 carousel dots", () => {
+  const dotsOf = (page: Page, name = "Choose a project slide") =>
+    page.getByRole("group", { name }).getByRole("button");
+
+  test("one dot per stop; clicking moves the carousel and marks the active dot", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const stops = await carouselStops(page);
+    const dots = dotsOf(page);
+    await expect(dots).toHaveCount(stops.length);
+    await expect(dots.first()).toHaveAttribute("aria-current", "true");
+
+    const last = stops.length - 1;
+    await dots.nth(last).click();
+    await expectTrackAt(page, stops[last]);
+    await expect(dots.nth(last)).toHaveAttribute("aria-current", "true");
+    await expect(dots.first()).not.toHaveAttribute("aria-current");
+    // Arrows carry on from the stop the dot chose, and the dots follow them.
+    await page.getByRole("button", { name: "Next projects" }).click();
+    await expectTrackAt(page, 0);
+    await expect(dots.first()).toHaveAttribute("aria-current", "true");
+
+    await page.getByRole("button", { name: "TH", exact: true }).click();
+    const thai = dotsOf(page, "เลือกสไลด์โปรเจกต์");
+    await expect(thai).toHaveCount(stops.length);
+    await expect(thai.first()).toHaveAccessibleName("ไปที่สไลด์ 1 จาก 3");
+  });
+
+  test("controls sit below the cards, are easy to hit and stand out in both themes", async ({
+    page,
+  }) => {
+    for (const theme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme: theme as "light" | "dark" });
+      await page.goto("/");
+      const track = (await page.locator("#project-track").boundingBox())!;
+      for (const dot of await dotsOf(page).all()) {
+        const box = (await dot.boundingBox())!;
+        expect(box.width).toBeGreaterThanOrEqual(24);
+        expect(box.height).toBeGreaterThanOrEqual(24);
+        expect(box.y).toBeGreaterThanOrEqual(track.y + track.height);
+        // WCAG 1.4.11: at least 3:1 against the section background.
+        const ratio = await dot.evaluate((el) => {
+          const luminance = (color: string) => {
+            const [r, g, b] = color.match(/[\d.]+/g)!.map((n) => {
+              const c = Number(n) / 255;
+              return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          const background = (node: Element) =>
+            luminance(getComputedStyle(node).backgroundColor);
+          const [a, b] = [background(el.firstElementChild!), background(el.closest("section")!)];
+          return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        });
+        expect(ratio, theme).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  test("dots are hidden when every card already fits", async ({ page }) => {
+    await page.goto("/");
+    await expect(dotsOf(page).first()).toBeVisible();
+    await page.addStyleTag({
+      content: "#project-track > * { width: 10% !important; min-width: 0; }",
+    });
+    // The track re-measures when it resizes.
+    const size = page.viewportSize()!;
+    await page.setViewportSize({ width: size.width - 10, height: size.height });
+    await expect(dotsOf(page)).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Next projects" })).toHaveCount(0);
+  });
+
+  test.describe("with motion", () => {
+    test.use({ reducedMotion: "no-preference" });
+
+    test("keyboard focus on a dot holds autoplay", async ({ page }) => {
+      await page.clock.install();
+      await page.goto("/");
+      await page.locator("#projects").scrollIntoViewIfNeeded();
+      const status = page.getByTestId("carousel-status");
+      const dots = dotsOf(page);
+      await expect(status).toHaveAttribute("aria-live", "off");
+      await dots.first().focus();
+      await page.keyboard.press("Tab");
+      await expect(dots.nth(1)).toBeFocused();
+      await expect(status).toHaveAttribute("aria-live", "polite");
+      await page.clock.runFor(8_000);
+      expect(await trackScroll(page)).toBe(0);
+      await dots.nth(1).blur();
+      await expect(status).toHaveAttribute("aria-live", "off");
+    });
+  });
+});
+
+test.describe("mobile hero", () => {
+  test.skip(
+    ({ isMobile }) => !isMobile,
+    "Sets phone viewports; the mobile project covers the layout below lg.",
+  );
+
+  for (const locale of ["en", "th"] as const) {
+    test(`stacks title, mascot, text, CTAs and badge in the first view in ${locale}`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.addInitScript((l) => localStorage.setItem("profile-language", l), locale);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto("/");
+      const hero = page.locator("#top");
+      const work = hero.locator('a[href="#projects"]');
+      const cv = hero.locator("a[download]");
+      const pause = hero.getByRole("button");
+      for (const item of [work, cv, pause]) await expect(item).toBeInViewport({ ratio: 1 });
+      const badge = hero.getByText("Dragon e-tech");
+      await expect(badge).toBeInViewport({ ratio: 1 });
+      const top = async (locator: Locator) => (await locator.boundingBox())!.y;
+      const order = [
+        await top(hero.getByRole("heading", { level: 1 })),
+        await top(page.getByTestId("hero-mascot")),
+        await top(hero.getByText("Teerawut Saesim")),
+        await top(work),
+        await top(badge),
+      ];
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+      expect(Math.abs((await top(work)) - (await top(cv)))).toBeLessThanOrEqual(1);
+      await expect(hero.getByText(/^(Ideas|แนวคิด) \//)).toBeHidden();
+    });
+
+    test(`nothing overflows a 320px phone in ${locale}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.addInitScript((l) => localStorage.setItem("profile-language", l), locale);
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      // Mobile emulation widens the layout viewport to fit overflow, so compare with the
+      // requested width rather than innerWidth. Poll past the expertise panel's slide-in.
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+        .toBeLessThanOrEqual(320);
+      const outside = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            "#top h1, #top p, #top a, #top button, #contact h2, #contact a, #contact button, #projects button[aria-controls]",
+          ),
+        ]
+          .filter((el) => {
+            const box = el.getBoundingClientRect();
+            return box.width > 0 && (box.left < 0 || box.right > 320 || el.scrollWidth > el.clientWidth + 1);
+          })
+          .map((el) => el.textContent),
+      );
+      expect(outside).toEqual([]);
+    });
+  }
+});
+
+test.describe("06 contact", () => {
+  test("shows a large email link and a decorative, lazy mascot on desktop only", async ({
+    page,
+  }, testInfo) => {
+    await page.goto("/");
+    const contact = page.locator("#contact");
+    await expect(contact.getByRole("link", { name: "ribbinpo@gmail.com" })).toHaveAttribute(
+      "href",
+      "mailto:ribbinpo@gmail.com",
+    );
+    const mascot = page.getByTestId("contact-mascot");
+    await expect(mascot).toHaveAttribute("alt", "");
+    await expect(mascot).toHaveAttribute("loading", "lazy");
+    await expect(mascot).toHaveAttribute("width", "896");
+    await expect(mascot).toHaveAttribute("height", "1200");
+    await contact.scrollIntoViewIfNeeded();
+    if (testInfo.project.name === "desktop") await expect(mascot).toBeVisible();
+    else await expect(mascot).toBeHidden();
+  });
+});
+
 test.describe("03 carousel autoplay", () => {
   test.use({ reducedMotion: "no-preference" });
 
@@ -354,20 +532,87 @@ test.describe("03 carousel autoplay after manual moves", () => {
 test.describe("full-page sections and navigation", () => {
   const ids = ["top", "about", "experience", "projects", "recognition", "education", "contact"];
 
-  test("every section is at least one viewport tall below the header and never clips", async ({
+  test("sections fill the view, Education stays compact, Contact shares it with the footer, and none clips", async ({
     page,
   }) => {
     await page.goto("/");
     const header = await page.locator("header").evaluate((el) => el.offsetHeight);
-    const viewport = page.viewportSize()!.height;
+    const available = page.viewportSize()!.height - header;
+    const heights: Record<string, number> = {};
     for (const id of ids) {
       const box = await page.locator(`#${id}`).evaluate((el) => ({
         height: el.getBoundingClientRect().height,
         overflow: el.scrollHeight - el.clientHeight,
       }));
-      // The 1px header border may overlap the section; allow it.
-      expect(box.height, id).toBeGreaterThanOrEqual(viewport - header);
+      heights[id] = box.height;
       expect(box.overflow, id).toBeLessThanOrEqual(1);
+    }
+    // The 1px header border may overlap the section; `available` allows for it.
+    for (const id of ids.filter((id) => id !== "education" && id !== "contact"))
+      expect(heights[id], id).toBeGreaterThanOrEqual(available);
+    // Education is a band sized by its content, not a full screen.
+    expect(heights.education).toBeLessThan(available * 0.6);
+    // The closing section and the footer fill the view together.
+    const footer = await page
+      .getByRole("contentinfo")
+      .evaluate((el) => el.getBoundingClientRect().height);
+    expect(heights.contact + footer).toBeGreaterThanOrEqual(available);
+  });
+
+  test("Contact and the footer fit one 1440x900 view; Education is about 300px", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name === "mobile",
+      "Sets a 1440x900 desktop viewport; the desktop project covers it.",
+    );
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const locale of ["EN", "TH"]) {
+      await page.goto("/");
+      await page.getByRole("button", { name: locale, exact: true }).click();
+      const height = (selector: string) =>
+        page.locator(selector).evaluate((el) => el.getBoundingClientRect().height);
+      const header = await height("header");
+      const total = (await height("#contact")) + (await height("footer"));
+      expect(Math.abs(total - (900 - header)), locale).toBeLessThanOrEqual(2);
+      const education = await height("#education");
+      expect(education, locale).toBeGreaterThan(240);
+      expect(education, locale).toBeLessThan(340);
+    }
+  });
+
+  test("Contact and the footer fit one 768x1024 tablet view", async ({ page }, testInfo) => {
+    test.skip(
+      testInfo.project.name === "mobile",
+      "Sets a 768px tablet viewport; the desktop project covers it.",
+    );
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto("/");
+    for (const locale of ["EN", "TH"]) {
+      await page.getByRole("button", { name: locale, exact: true }).click();
+      await expect(page.locator("html")).toHaveAttribute("lang", locale.toLowerCase());
+      const [header, contact, footer] = await Promise.all(
+        ["header", "#contact", "footer"].map((selector) =>
+          page.locator(selector).evaluate((el) => el.getBoundingClientRect().height),
+        ),
+      );
+      expect(Math.abs(contact + footer - (1024 - header)), locale).toBeLessThanOrEqual(2);
+    }
+  });
+
+  test("section labels count up without gaps in both languages", async ({ page }) => {
+    await page.goto("/");
+    for (const locale of ["EN", "TH"]) {
+      await page.getByRole("button", { name: locale, exact: true }).click();
+      await expect(page.locator("html")).toHaveAttribute("lang", locale.toLowerCase());
+      await expect(page.locator("main .section-label")).toHaveText([
+        /^01 \/\/ /,
+        /^02 \/\/ /,
+        /^03 \/\/ /,
+        /^04 \/\/ /,
+        /^05 \/\/ /,
+        /^06 \/\/ /,
+      ]);
     }
   });
 
@@ -475,6 +720,10 @@ test.describe("03 project dialog", () => {
     const trigger = page.getByRole("button", {
       name: "Explore project: AI Workflow Engine",
     });
+    // The card carries a short summary; the full text is in the dialog.
+    await expect(page.locator(".project-card").first()).toContainText(
+      "Production multi-agent orchestration pipeline",
+    );
     await trigger.click();
     const dialog = page.getByRole("dialog", { name: "AI Workflow Engine" });
     await expect(dialog).toBeVisible();

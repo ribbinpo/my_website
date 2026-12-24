@@ -53,7 +53,7 @@ export function ProjectCard({
         <div
           aria-hidden="true"
           className={cn(
-            "relative flex aspect-[4/3] lg:aspect-video items-center justify-center overflow-hidden border-b border-primary text-on-accent",
+            "relative flex aspect-[4/3] md:aspect-video lg:aspect-auto lg:h-project-art items-center justify-center overflow-hidden border-b border-primary text-on-accent",
             ART_GROUNDS[index % ART_GROUNDS.length],
             index % ART_GROUNDS.length === 2 && "text-primary",
           )}
@@ -71,8 +71,8 @@ export function ProjectCard({
             {project.kind[locale]}
           </span>
         </div>
-        <div className="flex flex-1 items-end justify-between gap-gutter-md p-gutter-md">
-          <div>
+        <div className="flex flex-1 items-start justify-between gap-gutter-md p-gutter-md">
+          <div className="flex h-full flex-col">
             <h3 className="font-display text-title-lg text-primary uppercase">
               <DialogTrigger asChild>
                 <button
@@ -84,7 +84,10 @@ export function ProjectCard({
                 </button>
               </DialogTrigger>
             </h3>
-            <p className="mt-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">
+            <p className="project-summary mt-gutter-xs mb-gutter-md line-clamp-3 text-body-md text-on-surface-variant">
+              {project.summary[locale]}
+            </p>
+            <p className="mt-auto font-label text-label-sm text-on-surface-variant uppercase">
               {project.tags.map((tag) => tag[locale]).join(" / ")}
             </p>
           </div>

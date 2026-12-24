@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
 import { useInView } from "framer-motion";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { CarouselDots } from "@/components/home/carousel-dots.component";
 import { ProjectCard } from "@/components/home/project-card.component";
 import { Reveal } from "@/components/home/reveal.component";
 import { DisplayHeading } from "@/components/home/section-heading.component";
@@ -36,7 +37,7 @@ const nearest = (stops: number[], left: number) =>
 
 // A scroll-snap carousel at every size. Prev/next step one card and wrap at the
 // ends. Autoplay advances every few seconds, but never under reduced motion,
-// and it waits while hovered, while keyboard focus is on the slides or arrows,
+// and it waits while hovered, while keyboard focus is on the slides, arrows or dots,
 // while a project dialog is open, offscreen, in a hidden tab, when the
 // page-level motion control is paused, or after the user pauses it.
 export function Projects({
@@ -103,6 +104,19 @@ export function Projects({
     };
   }, [measure]);
 
+  // Every programmatic move (arrows, dots, autoplay) goes through here.
+  const goTo = useCallback(
+    (index: number) => {
+      const el = track.current;
+      const left = stopsRef.current[index];
+      if (!el || left === undefined) return;
+      // Already resting there: no scroll events will come to clear a target.
+      targetRef.current = Math.abs(left - el.scrollLeft) <= 1 ? null : index;
+      el.scrollTo({ left, behavior: reducedMotion ? "auto" : "smooth" });
+    },
+    [reducedMotion],
+  );
+
   // Steps from where the track is heading (or resting) right now, not from the
   // last rendered position, so quick repeated presses never skip or repeat a card.
   const step = useCallback(
@@ -111,11 +125,9 @@ export function Projects({
       if (!el) return;
       const stops = stopsRef.current;
       const from = targetRef.current ?? nearest(stops, el.scrollLeft);
-      const index = (from + direction + stops.length) % stops.length;
-      targetRef.current = index;
-      el.scrollTo({ left: stops[index], behavior: reducedMotion ? "auto" : "smooth" });
+      goTo((from + direction + stops.length) % stops.length);
     },
-    [reducedMotion],
+    [goTo],
   );
 
   const scrollable = stopSlides.length > 1;
@@ -129,7 +141,7 @@ export function Projects({
     return () => window.clearTimeout(timer);
   }, [rotating, current, step]);
 
-  // Keyboard focus on a slide or arrow holds the carousel still, and so does an
+  // Keyboard focus on a slide, arrow or dot holds the carousel still, and so does an
   // open project dialog (React focus events bubble out of its portal). A mouse
   // click leaves focus without :focus-visible, and the move it made restarts the
   // countdown instead. The play/pause toggle never holds it.
@@ -170,45 +182,6 @@ export function Projects({
               {t.allWork} <span aria-hidden="true">↗</span>
               <span className="sr-only">{t.newTab}</span>
             </a>
-            {scrollable && (
-              <div
-                className="flex items-center gap-gutter-xs"
-                onFocus={holdOnFocus}
-                onBlur={release}
-              >
-                {autoplay && (
-                  <button
-                    ref={toggle}
-                    type="button"
-                    aria-label={stopped ? t.playSlides : t.pauseSlides}
-                    aria-controls="project-track"
-                    onClick={() => setStopped((value) => !value)}
-                    className={studioButton({ variant: "secondary", size: "md" })}
-                  >
-                    {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-                    {stopped ? t.play : t.pause}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  aria-label={t.previous}
-                  aria-controls="project-track"
-                  onClick={() => step(-1)}
-                  className={studioButton({ variant: "secondary", size: "icon" })}
-                >
-                  <ArrowLeft aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  aria-label={t.next}
-                  aria-controls="project-track"
-                  onClick={() => step(1)}
-                  className={studioButton({ variant: "secondary", size: "icon" })}
-                >
-                  <ArrowRight aria-hidden="true" />
-                </button>
-              </div>
-            )}
           </div>
         </Reveal>
 
@@ -255,6 +228,54 @@ export function Projects({
                 </div>
               ))}
             </div>
+            {scrollable && (
+              <div
+                className="mt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm"
+                onFocus={holdOnFocus}
+                onBlur={release}
+              >
+                <CarouselDots
+                  locale={locale}
+                  stopSlides={stopSlides}
+                  current={current}
+                  total={SIDE_PROJECTS.length}
+                  onSelect={goTo}
+                />
+                <div className="ml-auto flex items-center gap-gutter-xs">
+                  {autoplay && (
+                    <button
+                      ref={toggle}
+                      type="button"
+                      aria-label={stopped ? t.playSlides : t.pauseSlides}
+                      aria-controls="project-track"
+                      onClick={() => setStopped((value) => !value)}
+                      className={studioButton({ variant: "secondary", size: "md" })}
+                    >
+                      {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+                      <span className="hidden xs:inline">{stopped ? t.play : t.pause}</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    aria-label={t.previous}
+                    aria-controls="project-track"
+                    onClick={() => step(-1)}
+                    className={studioButton({ variant: "secondary", size: "icon" })}
+                  >
+                    <ArrowLeft aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={t.next}
+                    aria-controls="project-track"
+                    onClick={() => step(1)}
+                    className={studioButton({ variant: "secondary", size: "icon" })}
+                  >
+                    <ArrowRight aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            )}
           </Reveal>
         )}
       </div>

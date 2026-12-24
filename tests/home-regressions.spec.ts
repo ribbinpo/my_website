@@ -174,3 +174,70 @@ test.describe("full-page sections QA regressions", () => {
     });
   });
 });
+
+test.describe("section density QA regressions", () => {
+  // Contact and the footer now share one view, so the toast always sits over the footer.
+  // It is the only visible sign that a copy worked and needs its own solid background.
+  for (const theme of ["light", "dark"] as const) {
+    test(`the copy confirmation has an opaque background over the footer in ${theme} theme`, async ({
+      page,
+      context,
+    }) => {
+      await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto("/#contact");
+      await page.getByRole("button", { name: "Copy email address" }).click();
+      const toast = page.getByRole("listitem").filter({ hasText: "Email address copied" });
+      await expect(toast).toBeVisible();
+      await expect(toast).not.toHaveCSS("background-color", /^(transparent|rgba\(.*, (0|0?\.\d+)\))$/);
+    });
+  }
+
+  for (const theme of ["light", "dark"] as const) {
+    test(`the copy failure toast is readable in ${theme} theme`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto("/#contact");
+      await page.evaluate(() =>
+        Object.defineProperty(navigator, "clipboard", {
+          value: { writeText: () => Promise.reject(new Error("Denied")) },
+        }),
+      );
+      await page.getByRole("button", { name: "Copy email address" }).click();
+      const toast = page.getByRole("listitem").filter({ hasText: "Could not copy" });
+      await expect(toast).toBeVisible();
+      const [surface, text] = theme === "light"
+        ? ["rgb(248, 250, 244)", "rgb(25, 29, 25)"]
+        : ["rgb(17, 20, 17)", "rgb(224, 227, 221)"];
+      await expect(toast).toHaveCSS("background-color", surface);
+      await expect(toast).toHaveCSS("color", text);
+    });
+  }
+
+  test.describe("with motion", () => {
+    test.use({ reducedMotion: "no-preference" });
+
+    test("quick dot and arrow presses settle on the last one asked for", async ({ page }) => {
+      await page.goto("/");
+      const dots = page.getByRole("group", { name: "Choose a project slide" }).getByRole("button");
+      await expect(dots.first()).toHaveAttribute("aria-current", "true");
+      const last = (await dots.count()) - 1;
+      // Focus holds autoplay, so only the presses below move the track.
+      await dots.first().focus();
+      for (const index of [last, 0, last, 0]) await dots.nth(index).press("Enter");
+      const next = page.getByRole("button", { name: "Next projects" });
+      await next.press("Enter");
+      const stop = await page
+        .locator("#project-track")
+        .evaluate((el) =>
+          Math.min((el.children[1] as HTMLElement).offsetLeft, el.scrollWidth - el.clientWidth),
+        );
+      await expect
+        .poll(() =>
+          page.locator("#project-track").evaluate((el, x) => Math.abs(el.scrollLeft - x), stop),
+        )
+        .toBeLessThanOrEqual(1);
+      await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+      await expect(page.locator('#projects [aria-current="true"]')).toHaveCount(1);
+    });
+  });
+});
