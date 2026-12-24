@@ -113,6 +113,20 @@ for (const theme of ["light", "dark"] as const) {
     await expect(page.getByRole("button", { name: "Play project slides" })).toBeAttached();
     await page.getByRole("button", { name: "TH", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "th");
+    // The control sits right above About, so reaching it starts that section's fade-in.
+    // Audit the settled page: half-faded text has no meaningful contrast.
+    await page.locator("#about").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const opacity = (el: Element) => Number(getComputedStyle(el).opacity);
+          const fading = [...document.querySelectorAll("[data-reveal]")].filter(
+            (el) => opacity(el) > 0 && opacity(el) < 1,
+          ).length;
+          return { shown: opacity(document.querySelector("#about [data-reveal]")!), fading };
+        }),
+      )
+      .toEqual({ shown: 1, fading: 0 });
     expect(await audit()).toEqual([]);
   });
 }
@@ -133,13 +147,13 @@ test.describe("full-page sections QA regressions", () => {
     page,
   }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Explore project: AI Workflow Engine" }).click();
+    await page.getByRole("button", { name: "Explore project: Memotepad" }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     // Everything outside the modal dialog must be aria-hidden, including the
     // aria-live carousel track, which Radix's hideOthers otherwise leaves exposed.
     await expect(page.getByRole("region", { name: "Project slides" })).toHaveCount(0);
     await expect(
-      page.getByRole("button", { name: "Explore project: Digital Asset Infra" }),
+      page.getByRole("button", { name: "Explore project: Sealion POS Ecosystem" }),
     ).toHaveCount(0);
   });
 

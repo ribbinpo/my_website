@@ -232,9 +232,11 @@ The layout uses a **12-Column Editorial Grid** on desktop (`max-width: 1280px`) 
 - **Compact band:** Education is sized by its content, about 300px tall on desktop.
 - **Closing section** (`min-h-closing-section`): Contact and the footer fill one viewport together. `--spacing-footer` (80px, `lg` up), `--spacing-footer-tablet` (92px, `md`) and `--spacing-footer-mobile` (136px) must match the rendered footer. Below about 384px the footer links wrap and the page grows.
 - **Section labels** run `01`–`06` without gaps: About, Experience, Projects, Recognition, Education, Contact.
-- **Hero below `lg`:** kicker, title, centred mascot on its halo, intro, two side-by-side actions, then the current-role badge with the pause control.
+- **Hero below `lg`:** kicker, title, centred mascot on its halo, intro, two side-by-side actions, then the current-role badge.
+- **Motion control:** the ticker strip ends with one icon-only button that pauses all continuous motion on the page (mascot, halo, ticker and carousel). It is a 28px `on-accent` outlined square in a 44px hit area, with an `on-accent` focus ring because the strip stays cyan in both themes. It is removed under reduced motion.
 - **Project cards on desktop:** the artwork (`h-project-art`) takes the height the section has left, between 224px and 480px.
-- **Carousel controls** sit in a row below the cards: dots on the left, pause and arrows on the right. There is one dot per scroll stop. A dot is a 10px `outline` square in a 32×44px hit area, and the active one is a 24px `accent-magenta` bar.
+- **Carousel controls** sit in a row below the cards: dots on the left, pause and arrows on the right. There is one dot per scroll stop. A dot is a 10px `outline` square in a 32×44px hit area (24×44px below `sm`, so six dots and the controls share one row at 320px), and the active one is a 24px `accent-magenta` bar.
+- **Project dialog:** the footer row holds Close (primary). A project with a public repository also gets a secondary "View on GitHub ↗" link before it.
 
 ```yaml
 spacing:

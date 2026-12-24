@@ -353,14 +353,13 @@ html[lang="th"] :is(.text-headline-md, .text-title-lg, .text-title-md) {
 /* Hero layout: one mascot image centred under the title below lg, in its own column on desktop. */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "kicker kicker"
-    "title title"
-    "mascot mascot"
-    "copy copy"
-    "status pause";
-  column-gap: var(--spacing-gutter-sm);
+    "kicker"
+    "title"
+    "mascot"
+    "copy"
+    "status";
   row-gap: var(--spacing-gutter-md);
   align-items: center;
 }
@@ -377,7 +376,7 @@ html[lang="th"] :is(.text-headline-md, .text-title-lg, .text-title-md) {
   }
 }
 
-/* Continuous motion. Paused by the hero control and stopped under reduced motion. */
+/* Continuous motion. Paused by the ticker control and stopped under reduced motion. */
 [data-motion="paused"] :is(.animate-mascot-float, .animate-halo-pulse, .animate-marquee) {
   animation-play-state: paused;
 }

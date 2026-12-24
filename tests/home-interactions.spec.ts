@@ -1,5 +1,8 @@
 import { test, expect } from "./helpers/fixtures";
 import type { Locator, Page } from "@playwright/test";
+import { SIDE_PROJECTS } from "../src/data/side-projects";
+
+const total = SIDE_PROJECTS.length;
 
 const playStates = (locator: Locator) =>
   locator.evaluate((el) => el.getAnimations().map((a) => a.playState));
@@ -70,7 +73,87 @@ test.describe("hero motion", () => {
   });
 });
 
+test.describe("ticker pause control", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("lives in the ticker, not the hero, with a clear target and focus ring in both themes", async ({
+    page,
+  }) => {
+    for (const theme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto("/");
+      await expect(page.getByTestId("hero-mascot")).toBeVisible();
+      await expect(page.locator("#top").getByRole("button")).toHaveCount(0);
+
+      const strip = page.locator("#top + div");
+      await expect(strip.getByTestId("marquee-track")).toBeAttached();
+      const pause = strip.getByRole("button", { name: "Pause animation", exact: true });
+      await expect(pause).toBeVisible();
+      const box = (await pause.boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      // The hit area must not make the strip taller than its text and padding.
+      expect((await strip.boundingBox())!.height).toBeLessThan(60);
+
+      await page.locator("#top a[download]").focus();
+      await page.keyboard.press("Tab");
+      await expect(pause).toBeFocused();
+      // The strip is cyan in both themes, so ink, mark and ring are the fixed accent ink.
+      await expect(strip, theme).toHaveCSS("background-color", "rgb(114, 215, 211)");
+      await expect(pause, theme).toHaveCSS("color", "rgb(2, 6, 16)");
+      await expect(pause, theme).toHaveCSS("outline-color", "rgb(2, 6, 16)");
+      await expect(pause, theme).toHaveCSS("outline-style", "solid");
+      await page.keyboard.press("Enter");
+      const play = strip.getByRole("button", { name: "Play animation", exact: true });
+      await expect(play).toBeFocused();
+      await expect
+        .poll(() => playStates(page.getByTestId("hero-mascot")))
+        .toEqual(["paused"]);
+    }
+  });
+});
+
 test.describe("01 expertise cards", () => {
+  test("each card lists exactly its toolkit in both languages", async ({ page }) => {
+    const toolkits = [
+      [
+        "JavaScript / TypeScript",
+        "React / Next.js / Nuxt / Taro",
+        "React Native / Flutter / Tauri",
+        "Node.js / Express / NestJS",
+        "Go (Gin / Fiber)",
+        "Python",
+        "Rust",
+      ],
+      [
+        "Software Architecture",
+        "Redis / Message Queues (MQ)",
+        "Docker / Kubernetes",
+        "Helm / Kustomize",
+        "Argo CD",
+        "Terraform / Ansible (IaC)",
+        "Git / CI/CD",
+        "Grafana Stack",
+        "AWS / GCP / Huawei Cloud",
+      ],
+      ["LangChain ecosystem", "AI Agents", "LiteLLM", "Langfuse"],
+    ];
+    await page.goto("/");
+    for (const [locale, heading] of [["EN", "Toolkit"], ["TH", "เครื่องมือ"]]) {
+      await page.getByRole("button", { name: locale, exact: true }).click();
+      for (const [index, toolkit] of toolkits.entries()) {
+        await page.locator("#about").getByRole("tab").nth(index).click();
+        const panel = page.getByRole("tabpanel");
+        const block = panel
+          .locator("div")
+          .filter({ has: page.getByRole("heading", { name: heading, exact: true }) })
+          .last();
+        await expect(block.getByRole("listitem")).toHaveText(toolkit);
+        await expect(panel).not.toContainText("Solidity");
+      }
+    }
+  });
+
   test("selecting a card updates the detail panel, with mouse and keyboard", async ({
     page,
   }, testInfo) => {
@@ -84,14 +167,14 @@ test.describe("01 expertise cards", () => {
     await expect(fullStack).toHaveAttribute("aria-selected", "true");
     await expect(panel).toHaveCount(1);
     await expect(panel).toContainText("Full-stack development");
-    await expect(panel).toContainText("React Native / Tauri");
+    await expect(panel).toContainText("React Native / Flutter / Tauri");
 
     await architecture.click();
     await expect(architecture).toHaveAttribute("aria-selected", "true");
     await expect(fullStack).toHaveAttribute("aria-selected", "false");
     await expect(panel).toContainText("domain-driven design");
     await expect(panel).toContainText("Docker / Kubernetes");
-    await expect(panel).not.toContainText("React Native / Tauri");
+    await expect(panel).not.toContainText("React Native / Flutter / Tauri");
 
     // Cards stack on desktop (vertical tabs) and sit in a row on mobile.
     const nextKey = testInfo.project.name === "mobile" ? "ArrowRight" : "ArrowDown";
@@ -176,12 +259,15 @@ async function expectTrackAt(page: Page, left: number) {
 test.describe("03 selected projects", () => {
   test("carousel arrows step one card at a time and wrap at both ends", async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto("/");
     const carousel = page.getByRole("region", { name: "Project slides" });
     await expect(carousel).toHaveAttribute("aria-roledescription", "carousel");
-    await expect(carousel.getByRole("group")).toHaveCount(3);
-    await expect(carousel.getByRole("group").first()).toHaveAttribute("aria-label", "1 of 3");
+    await expect(carousel.getByRole("group")).toHaveCount(total);
+    await expect(carousel.getByRole("group").first()).toHaveAttribute(
+      "aria-label",
+      `1 of ${total}`,
+    );
     const prev = page.getByRole("button", { name: "Previous projects" });
     const next = page.getByRole("button", { name: "Next projects" });
     await expect(prev).toBeEnabled();
@@ -192,27 +278,28 @@ test.describe("03 selected projects", () => {
     expect(stops[0]).toBe(0);
     // Each press moves to the next card's start; past the last it wraps to the first.
     const status = page.getByTestId("carousel-status");
-    await expect(status).toHaveText("Slide 1 of 3");
+    await expect(status).toHaveText(`Slide 1 of ${total}`);
     for (const target of [...stops.slice(1), 0]) {
       await next.click();
       await expectTrackAt(page, target);
     }
     await expect(next).toBeFocused();
-    await expect(status).toHaveText("Slide 1 of 3");
+    await expect(status).toHaveText(`Slide 1 of ${total}`);
 
     await prev.focus();
     await page.keyboard.press("Enter");
     await expectTrackAt(page, stops[stops.length - 1]);
     await expect(prev).toBeFocused();
-    // The status names the first card in view; the last stop always shows a later card.
-    await expect(status).toHaveText(/^Slide [23] of 3$/);
+    // The status names the first card in view: one per phone view, two and a bit on desktop.
+    const lastStart = testInfo.project.name === "mobile" ? total : total - 1;
+    await expect(status).toHaveText(`Slide ${lastStart} of ${total}`);
     await page.keyboard.press("Enter");
     await expectTrackAt(page, stops[stops.length - 2]);
 
     await page.getByRole("button", { name: "TH", exact: true }).click();
     await expect(page.getByRole("button", { name: "โปรเจกต์ถัดไป" })).toBeEnabled();
     await expect(page.getByRole("button", { name: "โปรเจกต์ก่อนหน้า" })).toBeEnabled();
-    await expect(status).toHaveText(/^สไลด์ \d จาก 3$/);
+    await expect(status).toHaveText(new RegExp(`^สไลด์ \\d จาก ${total}$`));
   });
 
   test("mobile shows one card per view and swipes between cards", async ({
@@ -225,7 +312,7 @@ test.describe("03 selected projects", () => {
     await page.goto("/");
     const track = page.locator("#project-track");
     const cards = page.locator(".project-card");
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(total);
     const view = await track.boundingBox();
     const first = await cards.nth(0).boundingBox();
     const second = await cards.nth(1).boundingBox();
@@ -277,7 +364,14 @@ test.describe("03 carousel dots", () => {
     await page.getByRole("button", { name: "TH", exact: true }).click();
     const thai = dotsOf(page, "เลือกสไลด์โปรเจกต์");
     await expect(thai).toHaveCount(stops.length);
-    await expect(thai.first()).toHaveAccessibleName("ไปที่สไลด์ 1 จาก 3");
+    await expect(thai.first()).toHaveAccessibleName(`ไปที่สไลด์ 1 จาก ${total}`);
+  });
+
+  test("the first dot lines up with the cards' left edge", async ({ page }) => {
+    await page.goto("/");
+    const track = (await page.locator("#project-track").boundingBox())!;
+    const mark = (await dotsOf(page).first().locator("span").boundingBox())!;
+    expect(Math.abs(mark.x - track.x)).toBeLessThanOrEqual(1);
   });
 
   test("controls sit below the cards, are easy to hit and stand out in both themes", async ({
@@ -315,7 +409,8 @@ test.describe("03 carousel dots", () => {
     await page.goto("/");
     await expect(dotsOf(page).first()).toBeVisible();
     await page.addStyleTag({
-      content: "#project-track > * { width: 10% !important; min-width: 0; }",
+      content:
+        "#project-track > * { width: 10% !important; min-width: 0; overflow: hidden; }",
     });
     // The track re-measures when it resizes.
     const size = page.viewportSize()!;
@@ -363,8 +458,7 @@ test.describe("mobile hero", () => {
       const hero = page.locator("#top");
       const work = hero.locator('a[href="#projects"]');
       const cv = hero.locator("a[download]");
-      const pause = hero.getByRole("button");
-      for (const item of [work, cv, pause]) await expect(item).toBeInViewport({ ratio: 1 });
+      for (const item of [work, cv]) await expect(item).toBeInViewport({ ratio: 1 });
       const badge = hero.getByText("Dragon e-tech");
       await expect(badge).toBeInViewport({ ratio: 1 });
       const top = async (locator: Locator) => (await locator.boundingBox())!.y;
@@ -394,7 +488,7 @@ test.describe("mobile hero", () => {
       const outside = await page.evaluate(() =>
         [
           ...document.querySelectorAll(
-            "#top h1, #top p, #top a, #top button, #contact h2, #contact a, #contact button, #projects button[aria-controls]",
+            "#top h1, #top p, #top a, #top + div button, #contact h2, #contact a, #contact button, #projects button[aria-controls]",
           ),
         ]
           .filter((el) => {
@@ -404,6 +498,19 @@ test.describe("mobile hero", () => {
           .map((el) => el.textContent),
       );
       expect(outside).toEqual([]);
+    });
+
+    test(`dots, pause and arrows share one row at 320px in ${locale}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.addInitScript((l) => localStorage.setItem("profile-language", l), locale);
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      const controls = page.locator("#projects button[aria-controls]");
+      await expect(controls).toHaveCount(total + 3);
+      // Read every box in one frame; the scroll reveal may still be moving the row.
+      const rows = await controls.evaluateAll((all) => all.map((el) => el.getBoundingClientRect().top));
+      expect(Math.max(...rows) - Math.min(...rows)).toBeLessThanOrEqual(1);
     });
   }
 });
@@ -493,7 +600,7 @@ test.describe("03 carousel autoplay", () => {
     await page.getByRole("button", { name: "Next projects" }).blur();
     await expect(status).toHaveAttribute("aria-live", "off");
 
-    // The hero's page-level pause control also stops the carousel.
+    // The ticker's page-level pause control also stops the carousel.
     await page.getByRole("button", { name: "Pause animation", exact: true }).click();
     await expect(page.getByRole("button", { name: "Play project slides" })).toBeAttached();
     await page.locator("#projects").scrollIntoViewIfNeeded();
@@ -718,16 +825,16 @@ test.describe("03 project dialog", () => {
   }) => {
     await page.goto("/");
     const trigger = page.getByRole("button", {
-      name: "Explore project: AI Workflow Engine",
+      name: "Explore project: Memotepad",
     });
     // The card carries a short summary; the full text is in the dialog.
     await expect(page.locator(".project-card").first()).toContainText(
-      "Production multi-agent orchestration pipeline",
+      "A floating Markdown note for macOS",
     );
     await trigger.click();
-    const dialog = page.getByRole("dialog", { name: "AI Workflow Engine" });
+    const dialog = page.getByRole("dialog", { name: "Memotepad" });
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText("LangChain");
+    await expect(dialog).toContainText("command palette");
     await dialog.getByRole("button", { name: "Close project details" }).click();
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
@@ -740,5 +847,55 @@ test.describe("03 project dialog", () => {
     await expect(thai).toContainText("สมาร์ตคอนแทรกต์");
     await thai.getByRole("button", { name: "ปิด", exact: true }).click();
     await expect(thai).toBeHidden();
+  });
+
+  for (const [locale, open, link, newTab] of [
+    ["en", "Explore project", "View on GitHub", "(opens in a new tab)"],
+    ["th", "ดูรายละเอียดผลงาน", "ดูบน GitHub", "(เปิดในแท็บใหม่)"],
+  ]) {
+    test(`only the public project links to GitHub in ${locale}`, async ({ page }) => {
+      await page.addInitScript((l) => localStorage.setItem("profile-language", l), locale);
+      await page.goto("/");
+      await page.getByRole("button", { name: `${open}: Memotepad` }).click();
+      const memotepad = page.getByRole("dialog", { name: "Memotepad" });
+      const github = memotepad.getByRole("link");
+      await expect(github).toHaveCount(1);
+      await expect(github).toHaveAccessibleName(`${link} ${newTab}`);
+      await expect(github).toHaveAttribute("href", "https://github.com/ribbinpo/memotepad");
+      await expect(github).toHaveAttribute("target", "_blank");
+      await expect(github).toHaveAttribute("rel", "noopener noreferrer");
+      await page.keyboard.press("Escape");
+      await expect(memotepad).toBeHidden();
+
+      for (const name of ["Sealion POS Ecosystem", "Kan Ngoen"]) {
+        await page.getByRole("button", { name: `${open}: ${name}` }).click();
+        const dialog = page.getByRole("dialog", { name });
+        await expect(dialog.getByRole("listitem").first()).toBeVisible();
+        await expect(dialog.getByRole("link")).toHaveCount(0);
+        await expect(dialog).not.toContainText(/private|github/i);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toBeHidden();
+      }
+    });
+  }
+
+  test("the longest dialog fits a short phone and scrolls to its Close button", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name === "desktop",
+      "Sets phone viewports; the mobile project covers it.",
+    );
+    for (const size of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      await page.getByRole("button", { name: "Explore project: Sealion POS Ecosystem" }).click();
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeInViewport({ ratio: 1 });
+      const close = dialog.getByRole("button", { name: "Close", exact: true });
+      await close.scrollIntoViewIfNeeded();
+      await expect(close).toBeInViewport({ ratio: 1 });
+      expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+    }
   });
 });

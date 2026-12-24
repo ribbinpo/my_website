@@ -69,6 +69,6 @@ is lazy-loaded for the pointer-responsive hero sculpture. It stops drawing when
 paused, offscreen, or in a hidden tab. All geometry, materials, observers, and
 renderer resources are cleaned up on unmount.
 
-The hero has a pause/play control. Reduced-motion preferences disable continuous
-motion automatically; WebGL failure or context loss displays a CSS illustration.
+The ticker below the hero has a pause/play control for all page motion.
+Reduced-motion preferences disable continuous motion automatically; WebGL failure or context loss displays a CSS illustration.
 `src/components/hero` contains the scene and its accessible presentation wrapper.
