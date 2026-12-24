@@ -7,13 +7,15 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [
-        'display-lg', 'display-lg-mobile', 'display-md', 'display-md-mobile',
-        'headline-md', 'title-lg', 'title-md', 'body-lg', 'body-md', 'body-sm',
+        'display-xl', 'display-lg', 'display-hero-mobile', 'display-contact-mobile',
+        'display-md', 'display-md-mobile', 'headline-md', 'contact-link', 'title-lg', 'title-md',
+        'body-lg', 'body-md', 'body-sm',
         'label-lg', 'label-md', 'label-sm',
       ],
       spacing: [
         'gutter-xs', 'gutter-sm', 'gutter-md', 'gutter-lg', 'gutter-xl',
-        'section', 'page-margin', 'header', 'halo', 'halo-mobile', 'mascot-mobile',
+        'section', 'page-margin', 'header', 'footer', 'footer-tablet', 'footer-mobile',
+        'halo', 'halo-tablet', 'halo-mobile', 'mascot-tablet', 'mascot-mobile',
       ],
     },
   },

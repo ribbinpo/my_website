@@ -8,9 +8,9 @@ export function Education({ locale }: { locale: Locale }) {
     <section
       id="education"
       aria-labelledby="education-title"
-      className="flex min-h-screen-section flex-col justify-center border-b border-primary bg-band-warm text-on-band-warm"
+      className="border-b border-primary bg-band-warm text-on-band-warm"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-md py-section md:px-page-margin lg:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-md py-section md:px-page-margin lg:grid-cols-12 lg:py-16">
         <Reveal className="flex flex-col gap-gutter-sm lg:col-span-6">
           <p className="section-label font-label text-label-md uppercase">{t.eduLabel}</p>
           <DisplayHeading id="education-title" className="text-on-band-warm">

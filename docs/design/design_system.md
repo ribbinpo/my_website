@@ -16,7 +16,7 @@ description: "High-contrast creative studio design system blending condensed bru
 The palette anchors on deep charcoal-ink (`#020610` / `#191F2A`) against muted warm concrete (`#D8DBD5`) and crisp off-white (`#F8FAF4`) surfaces. Three signature graphic accents — **Electric Cyan** (`#72D7D3`), **Apricot Peach** (`#F9B988`), and **Hot Magenta** (`#E83E8C`) — provide band-level color blocking, illustration halos, and micro-punctuation without diluting text legibility.
 
 - **Primary & Ink:** Deep charcoal navy (`#020610` and `#191F2A`) serves as the primary action fill, dark-band surface, and display ink.
-- **Signature Accents:** `accent-cyan` powers marquee tickers and technical highlights; `accent-peach` warms studio narrative bands and character halos; `accent-magenta` is reserved strictly for slashes (`/`), square headline periods (`.`), and micro-indicators.
+- **Signature Accents:** `accent-cyan` powers marquee tickers and technical highlights; `accent-peach` warms studio narrative bands and character halos; `accent-magenta` is reserved strictly for slashes (`/`), square headline periods (`.`), and micro-indicators such as the active carousel dot.
 - **Surfaces & Hairlines:** Light surfaces step from `#F8FAF4` down to `#D8DBD5` (`surface-dim`) for hero grounds, separated by `1px` `outline-variant` (`#C6C6CC`) or `primary` structural borders.
 
 ```yaml
@@ -115,12 +115,30 @@ typography:
     fontWeight: 900
     lineHeight: 64px
     letterSpacing: -2px
-  display-lg-mobile:
+  display-xl: # Contact headline on desktop
     fontFamily: "Schibsted Grotesk"
-    fontSize: 32px
+    fontSize: min(80px, 5.6vw)
     fontWeight: 900
-    lineHeight: 34px
-    letterSpacing: -1px
+    lineHeight: 1
+    letterSpacing: -2.5px
+  display-hero-mobile: # Thai: min(34px, 8.7vw), line height 1.3
+    fontFamily: "Schibsted Grotesk"
+    fontSize: min(44px, 11.25vw)
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: -1.5px
+  display-contact-mobile: # Never larger than display-hero-mobile
+    fontFamily: "Schibsted Grotesk"
+    fontSize: min(44px, 10.25vw)
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: -1.5px
+  contact-link: # Email address in Contact
+    fontFamily: "Schibsted Grotesk"
+    fontSize: min(36px, 8vw)
+    fontWeight: 800
+    lineHeight: 1.25
+    letterSpacing: -0.5px
   display-md:
     fontFamily: "Schibsted Grotesk"
     fontSize: 48px
@@ -207,6 +225,16 @@ The layout uses a **12-Column Editorial Grid** on desktop (`max-width: 1280px`) 
 
 - **Grid & Columns:** Desktop uses 12 columns with `24px` gutters and `32px` page margins; tablet (`768px`) collapses to 8 columns; mobile (`390px`) collapses to 4 columns with `16px` gutters and `16px` page margins.
 - **Rhythm:** All internal component padding and band spacing derive from a strict `4px` / `8px` base unit. Keep internal card padding (`16px`–`24px`) distinct from vertical section rhythm (`48px`–`64px`).
+
+### Home page sections
+
+- **Full-screen sections** (`min-h-screen-section`): hero, about, experience, projects and recognition are at least one viewport tall below the 64px header, and grow with their content.
+- **Compact band:** Education is sized by its content, about 300px tall on desktop.
+- **Closing section** (`min-h-closing-section`): Contact and the footer fill one viewport together. `--spacing-footer` (80px, `lg` up), `--spacing-footer-tablet` (92px, `md`) and `--spacing-footer-mobile` (136px) must match the rendered footer. Below about 384px the footer links wrap and the page grows.
+- **Section labels** run `01`–`06` without gaps: About, Experience, Projects, Recognition, Education, Contact.
+- **Hero below `lg`:** kicker, title, centred mascot on its halo, intro, two side-by-side actions, then the current-role badge with the pause control.
+- **Project cards on desktop:** the artwork (`h-project-art`) takes the height the section has left, between 224px and 480px.
+- **Carousel controls** sit in a row below the cards: dots on the left, pause and arrows on the right. There is one dot per scroll stop. A dot is a 10px `outline` square in a 32×44px hit area, and the active one is a 24px `accent-magenta` bar.
 
 ```yaml
 spacing:
