@@ -10,6 +10,7 @@ import { contact, copy, type Locale } from "@/data/profile";
 import { SIDE_PROJECTS } from "@/data/side-projects";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { studioButton } from "@/lib/studio-button";
+import { cn } from "@/lib/utils";
 
 // Distinct scroll offsets the track can rest on: each slide's start, clamped to
 // the end. On desktop several cards share the view, so there are fewer stops
@@ -230,7 +231,7 @@ export function Projects({
             </div>
             {scrollable && (
               <div
-                className="mt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm"
+                className="mt-gutter-md flex flex-wrap items-center justify-between gap-gutter-xs"
                 onFocus={holdOnFocus}
                 onBlur={release}
               >
@@ -249,7 +250,10 @@ export function Projects({
                       aria-label={stopped ? t.playSlides : t.pauseSlides}
                       aria-controls="project-track"
                       onClick={() => setStopped((value) => !value)}
-                      className={studioButton({ variant: "secondary", size: "md" })}
+                      className={cn(
+                        studioButton({ variant: "secondary", size: "md" }),
+                        "max-xs:w-11 max-xs:px-0",
+                      )}
                     >
                       {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
                       <span className="hidden xs:inline">{stopped ? t.play : t.pause}</span>

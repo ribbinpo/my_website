@@ -8,7 +8,10 @@ export type ProjectArtwork =
   | "website"
   | "payment"
   | "wallet"
-  | "survey";
+  | "survey"
+  | "note"
+  | "store"
+  | "savings";
 
 export interface Project {
   id: string;
@@ -22,6 +25,8 @@ export interface Project {
   contributions?: Localized[];
   outcome?: Localized;
   tags: Localized[];
+  // Public repositories only: the dialog links to it. Leave it out for anything else.
+  url?: string;
 }
 // Optional translations for category names. Unlisted categories use their name as-is.
 export const PROJECT_CATEGORY_LABELS: Record<string, Localized> = {
@@ -29,11 +34,98 @@ export const PROJECT_CATEGORY_LABELS: Record<string, Localized> = {
   blockchain: { en: "Blockchain & Mobile", th: "บล็อกเชนและมือถือ" },
   ai: { en: "AI & automation", th: "AI และระบบอัตโนมัติ" },
   devops: { en: "Cloud & DevOps", th: "คลาวด์และ DevOps" },
+  desktop: { en: "Desktop", th: "เดสก์ท็อป" },
+  business: { en: "Business systems", th: "ระบบสำหรับธุรกิจ" },
+  mobile: { en: "Mobile", th: "มือถือ" },
 };
 
 // Edit, add, or reorder entries here. The carousel and dialogs render from this list.
 // The earlier CV projects are kept below, commented out, until they are needed again.
 export const SIDE_PROJECTS: readonly Project[] = [
+  {
+    id: "memotepad",
+    artwork: "note",
+    name: "Memotepad",
+    category: "desktop",
+    kind: text("macOS / Productivity", "macOS / เครื่องมือช่วยทำงาน"),
+    summary: text(
+      "A floating Markdown note for macOS. Summon it with a shortcut over any app, even fullscreen, jot a thought, and carry on without losing focus.",
+      "โน้ต Markdown แบบลอยสำหรับ macOS กดปุ่มลัดเรียกขึ้นมาเหนือแอปใดก็ได้ แม้อยู่ในโหมดเต็มหน้าจอ จดสิ่งที่คิดไว้ แล้วทำงานต่อได้โดยไม่เสียสมาธิ",
+    ),
+    contributions: [
+      text(
+        "Built an always-on-top panel that opens with a global shortcut and doesn’t steal focus.",
+        "พัฒนาหน้าต่างที่อยู่บนสุดเสมอ เปิดได้ด้วยปุ่มลัดจากทุกที่ และไม่แย่งโฟกัสจากแอปที่กำลังใช้",
+      ),
+      text(
+        "Developed live Markdown editing with checklists, tables, and a command palette.",
+        "พัฒนาระบบแก้ไข Markdown ที่แสดงผลทันที พร้อมเช็กลิสต์ ตาราง และเมนูคำสั่งด่วน",
+      ),
+      text(
+        "Auto-saved notes as plain local .md files and added in-app updates.",
+        "บันทึกโน้ตอัตโนมัติเป็นไฟล์ .md ธรรมดาในเครื่อง และรองรับการอัปเดตจากในแอป",
+      ),
+    ],
+    tags: [text("Tauri", "Tauri"), text("Rust", "Rust"), text("React", "React")],
+    url: "https://github.com/ribbinpo/memotepad",
+  },
+  {
+    id: "sealion-pos",
+    artwork: "store",
+    name: "Sealion POS Ecosystem",
+    category: "business",
+    kind: text("Restaurant POS / Ecosystem", "POS ร้านอาหาร / ระบบครบวงจร"),
+    summary: text(
+      "A connected restaurant POS: customers scan a table QR code to order, the kitchen sees each ticket, cashiers handle bills and shifts, and managers follow sales, all on one API.",
+      "ระบบ POS ที่เชื่อมทั้งร้านอาหารเข้าด้วยกัน ลูกค้าสแกน QR ที่โต๊ะเพื่อสั่งอาหาร ครัวเห็นทุกออร์เดอร์ แคชเชียร์จัดการบิลและกะ ผู้จัดการติดตามยอดขาย ทั้งหมดทำงานบน API เดียว",
+    ),
+    contributions: [
+      text(
+        "Built one Go API with a clean architecture and role-based access behind every app, using Gin and PostgreSQL.",
+        "พัฒนา Go API กลางสำหรับทุกแอปด้วย Gin และ PostgreSQL ตามแนวทาง Clean architecture พร้อมกำหนดสิทธิ์ตามบทบาท",
+      ),
+      text(
+        "Developed a QR ordering web app and a back office for menu, tables, staff, shifts, and sales reports with React.",
+        "พัฒนาเว็บสั่งอาหารผ่าน QR และระบบหลังบ้านสำหรับเมนู โต๊ะ พนักงาน กะ และรายงานยอดขายด้วย React",
+      ),
+      text(
+        "Built a counter app for tables, orders, split bills, and cash shifts, and a kitchen display with ticket timers and a new-order sound, with Flutter.",
+        "พัฒนาแอปหน้าเคาน์เตอร์สำหรับโต๊ะ ออร์เดอร์ การแยกบิล และกะเงินสด พร้อมจอครัวที่จับเวลาแต่ละออร์เดอร์และมีเสียงแจ้งออร์เดอร์ใหม่ด้วย Flutter",
+      ),
+    ],
+    tags: [
+      text("Go / Gin", "Go / Gin"),
+      text("React", "React"),
+      text("Flutter", "Flutter"),
+      text("PostgreSQL", "PostgreSQL"),
+    ],
+  },
+  {
+    id: "kan-ngoen",
+    artwork: "savings",
+    name: "Kan Ngoen",
+    category: "mobile",
+    kind: text("Mobile / Personal finance", "มือถือ / การเงินส่วนบุคคล"),
+    summary: text(
+      "A Thai personal-finance app in development. It helps people learn about money through short reads and work out real numbers with built-in calculators. Several calculators are still coming soon.",
+      "แอปการเงินส่วนบุคคลสำหรับคนไทย ขณะนี้อยู่ระหว่างการพัฒนา ช่วยให้เรียนรู้เรื่องเงินผ่านบทความสั้น ๆ และคำนวณตัวเลขจริงด้วยเครื่องคำนวณในแอป โดยเครื่องคำนวณอีกหลายรายการจะตามมาเร็ว ๆ นี้",
+    ),
+    contributions: [
+      text(
+        "Built a step-by-step personal income tax estimate for PND 90 and 91, with deductions.",
+        "พัฒนาระบบประมาณภาษีเงินได้บุคคลธรรมดา ภ.ง.ด. 90 และ 91 แบบทีละขั้นตอน พร้อมค่าลดหย่อน",
+      ),
+      text(
+        "Created a separate home and tools for individuals and for business owners.",
+        "แยกหน้าหลักและเครื่องมือสำหรับบุคคลทั่วไปและเจ้าของธุรกิจ",
+      ),
+      text(
+        "Supported Thai and English, with light and dark themes.",
+        "รองรับภาษาไทยและอังกฤษ พร้อมธีมสว่างและมืด",
+      ),
+    ],
+    tags: [text("Flutter", "Flutter"), text("Riverpod", "Riverpod"), text("Dart", "Dart")],
+  },
   {
     id: "ai-workflow-engine",
     artwork: "agents",

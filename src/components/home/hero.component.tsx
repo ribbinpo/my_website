@@ -1,4 +1,4 @@
-import { Download, Pause, Play } from "lucide-react";
+import { Download } from "lucide-react";
 import mascot448 from "@/assets/images/hero-mascot-448.webp";
 import mascot896 from "@/assets/images/hero-mascot-896.webp";
 import { copy, type Locale } from "@/data/profile";
@@ -6,17 +6,7 @@ import { studioButton } from "@/lib/studio-button";
 import { cn } from "@/lib/utils";
 import cvUrl from "../../../docs/CV.pdf?url";
 
-export function Hero({
-  locale,
-  paused,
-  onTogglePaused,
-  reducedMotion,
-}: {
-  locale: Locale;
-  paused: boolean;
-  onTogglePaused: () => void;
-  reducedMotion: boolean;
-}) {
+export function Hero({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
     <section
@@ -100,21 +90,6 @@ export function Hero({
               className="animate-mascot-float relative z-20 h-auto w-full select-none lg:-mt-6 lg:-mb-16 lg:-ml-[8%] lg:w-[108%] lg:max-w-none"
             />
           </div>
-
-          {!reducedMotion && (
-            <button
-              type="button"
-              onClick={onTogglePaused}
-              aria-label={paused ? t.playAnimation : t.pauseAnimation}
-              className={cn(
-                studioButton({ variant: "surface", size: "sm" }),
-                "relative z-30 [grid-area:pause] px-gutter-sm lg:self-end lg:justify-self-end lg:[grid-area:mascot]",
-              )}
-            >
-              {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-              {paused ? t.play : t.pause}
-            </button>
-          )}
 
           <div className="relative z-30 [grid-area:status] flex w-full flex-wrap items-center gap-gutter-sm lg:gap-gutter-md lg:border-t lg:border-outline-variant lg:pt-gutter-md">
             <p className="inline-flex items-center gap-gutter-sm border border-primary bg-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-sm text-primary uppercase">

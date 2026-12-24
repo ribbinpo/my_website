@@ -29,13 +29,13 @@ export default function HomeView({ locale }: { locale: Locale }) {
   }, []);
   return (
     <div data-motion={paused || reducedMotion ? "paused" : "running"}>
-      <Hero
+      <Hero locale={locale} />
+      <Marquee
         locale={locale}
         paused={paused}
         onTogglePaused={() => setPaused((value) => !value)}
         reducedMotion={reducedMotion}
       />
-      <Marquee locale={locale} />
       <About locale={locale} />
       <Experience locale={locale} />
       <Projects locale={locale} reducedMotion={reducedMotion} paused={paused} />

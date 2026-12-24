@@ -77,6 +77,7 @@ export const copy = {
     problem: "The challenge",
     contribution: "My contribution",
     outcome: "The outcome",
+    viewOnGithub: "View on GitHub",
     close: "Close",
     closeProject: "Close project details",
     awardsLabel: "04 // Beyond the day job",
@@ -176,6 +177,7 @@ export const copy = {
     problem: "โจทย์ของโครงการ",
     contribution: "สิ่งที่ผมพัฒนา",
     outcome: "ผลลัพธ์",
+    viewOnGithub: "ดูบน GitHub",
     close: "ปิด",
     closeProject: "ปิดรายละเอียดโครงการ",
     awardsLabel: "04 // เรียนรู้นอกเวลางาน",
@@ -289,38 +291,6 @@ export const experiences = [
     ],
   },
 ];
-export const skillGroups = [
-  {
-    title: text("Interfaces & applications", "ส่วนติดต่อและแอปพลิเคชัน"),
-    skills: [
-      "JavaScript / TypeScript",
-      "React / Next.js / Nuxt / Taro",
-      "React Native / Tauri",
-    ],
-  },
-  {
-    title: text("Systems & architecture", "ระบบและสถาปัตยกรรม"),
-    skills: [
-      "Node.js / Express / NestJS",
-      "Python / Go",
-      "Software Architecture",
-      "Solidity / Smart Contracts",
-    ],
-  },
-  {
-    title: text("AI & automation", "AI และระบบอัตโนมัติ"),
-    skills: ["LangChain ecosystem", "AI Agents", "Langfuse"],
-  },
-  {
-    title: text("Cloud & operations", "คลาวด์และการดูแลระบบ"),
-    skills: [
-      "Docker / Kubernetes",
-      "Git / CI/CD",
-      "Grafana Stack",
-      "Huawei Cloud / GCP",
-    ],
-  },
-];
 export type ExpertiseIcon = "code" | "architecture" | "ai";
 // Section 01 cards. Selecting a card shows its description, points and toolkit.
 export const expertise: {
@@ -355,7 +325,15 @@ export const expertise: {
         "แปลงความต้องการเป็นข้อกำหนดทางเทคนิคที่ชัดเจน",
       ),
     ],
-    skills: skillGroups[0].skills,
+    skills: [
+      "JavaScript / TypeScript",
+      "React / Next.js / Nuxt / Taro",
+      "React Native / Flutter / Tauri",
+      "Node.js / Express / NestJS",
+      "Go (Gin / Fiber)",
+      "Python",
+      "Rust",
+    ],
   },
   {
     id: "architecture",
@@ -383,7 +361,17 @@ export const expertise: {
         "ดูแลการติดตั้งระบบ CI/CD และการสังเกตการณ์ระบบ",
       ),
     ],
-    skills: [...skillGroups[1].skills, ...skillGroups[3].skills],
+    skills: [
+      "Software Architecture",
+      "Redis / Message Queues (MQ)",
+      "Docker / Kubernetes",
+      "Helm / Kustomize",
+      "Argo CD",
+      "Terraform / Ansible (IaC)",
+      "Git / CI/CD",
+      "Grafana Stack",
+      "AWS / GCP / Huawei Cloud",
+    ],
   },
   {
     id: "ai",
@@ -411,7 +399,7 @@ export const expertise: {
         "ระบบอัตโนมัติที่ช่วยลดการกรอกข้อมูลด้วยมือ",
       ),
     ],
-    skills: skillGroups[2].skills,
+    skills: ["LangChain ecosystem", "AI Agents", "LiteLLM", "Langfuse"],
   },
 ];
 export const achievements = [

@@ -5,7 +5,10 @@ import {
   ClipboardCheck,
   Cloud,
   Network,
+  NotebookPen,
+  PiggyBank,
   Plus,
+  Store,
   Wallet,
   X,
   type LucideIcon,
@@ -32,6 +35,9 @@ const ART_ICONS: Record<ProjectArtwork, LucideIcon> = {
   payment: ArrowLeftRight,
   wallet: Wallet,
   survey: ClipboardCheck,
+  note: NotebookPen,
+  store: Store,
+  savings: PiggyBank,
 };
 const ART_GROUNDS = ["bg-accent-cyan", "bg-accent-peach", "bg-surface-container-high"];
 
@@ -156,7 +162,18 @@ export function ProjectCard({
             ))}
           </ul>
         )}
-        <div className="flex justify-end border-t border-outline-variant pt-gutter-sm">
+        <div className="flex flex-wrap justify-end gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={studioButton({ variant: "secondary", size: "md" })}
+            >
+              {t.viewOnGithub} <span aria-hidden="true">↗</span>
+              <span className="sr-only">{t.newTab}</span>
+            </a>
+          )}
           <DialogClose className={studioButton({ variant: "primary", size: "md" })}>
             {t.close}
           </DialogClose>
